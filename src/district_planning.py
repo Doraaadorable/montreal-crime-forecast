@@ -15,7 +15,8 @@ Plans, one month ahead, for each category:
                      forecasts, so the district plans add up to the city plan
 
 Measures, as in planning.py: share of months short, spare capacity as % of actual, and
-cost (shortfall weighted 9 to 1, scaled by the seasonal-naive error of the series).
+cost (shortfall weighted 9 to 1, scaled by the seasonal-naive error of the series; at
+district level, total loss over total scale, since some sparse series have a scale of 0).
     At city level:     district plans summed, against the city plan
     At district level: district plans, against the split city plan
 
@@ -32,10 +33,20 @@ from pathlib import Path
 
 import pandas as pd
 
-from planning import score
+from planning import TARGET, score
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
+
+
+def district_score(d: pd.DataFrame, plan: pd.Series) -> dict:
+    """As planning.score, but cost is total loss over total scale: some sparse district
+    series have a seasonal-naive error of zero, so a per-row ratio can be infinite."""
+    out = score(d, plan)
+    short = (d["y"] - plan).clip(lower=0)
+    spare = (plan - d["y"]).clip(lower=0)
+    out["cost"] = (TARGET * short + (1 - TARGET) * spare).sum() / d["scale"].sum()
+    return out
 
 
 def main() -> None:
@@ -67,9 +78,9 @@ def main() -> None:
              **score(cc, cc["district_plans"])},
             {"level": "City", "category": cat, "plan": "City plan", **score(cc, cc["hi80"])},
             {"level": "District", "category": cat, "plan": "District plans",
-             **score(dd, dd["hi_negbin_cat"])},
+             **district_score(dd, dd["hi_negbin_cat"])},
             {"level": "District", "category": cat, "plan": "City plan split",
-             **score(dd, dd["split_plan"])},
+             **district_score(dd, dd["split_plan"])},
         ]
     table = pd.DataFrame(rows).round(4)
     table.to_csv(RESULTS / "district_planning.csv", index=False)

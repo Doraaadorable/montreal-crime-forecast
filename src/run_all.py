@@ -27,6 +27,7 @@ STEPS = [
     "planning.py",        # capacity plans
     "monitoring.py",      # CUSUM alarms on forecast errors
     "alarm_response.py",  # does changing the plan after an alarm help?
+    "district_planning.py",  # district plans against one city plan
     "district_monitoring.py",  # do district alarms come before city alarms?
     "toronto_signal.py",  # would Toronto have warned of the vehicle-theft surge?
     "district_census.py", # 2021 census features by district

@@ -254,9 +254,28 @@ worst afterwards. Four alarms cannot settle the question, but nothing here suppo
 mechanical response. An alarm is a reason to look at the series, not to change the plan
 automatically.
 
+**13. If each district plans for itself, the city holds 28% more capacity.**
+District 90th percentiles do not add up to the city's: a busy month in one district is
+partly offset by a quiet one elsewhere. One month ahead, from April 2020:
+
+| 90th percentile plans, one month ahead | Months short | Spare capacity | Cost |
+|---|---|---|---|
+| **City level** | | | |
+| City plan | 14% | 15% | **0.17** |
+| Each district's own plan, summed | 0% | 46% | 0.34 |
+| **District level** | | | |
+| Each district's own plan | 8% | 49% | **0.18** |
+| City plan split by forecast share | 32% | 22% | 0.25 |
+
+District plans use the best district intervals (finding 9) and are short in 8% of months, close
+to the 10% target. Summed, they hold 28% more than the city plan (24% for vehicle theft, 43%
+for robbery) and the city is never short. Splitting the city plan instead leaves a district
+short in one month out of three. How much capacity can move between districts decides which
+plan is right.
+
 ## Earlier warning
 
-**13. District alarms come a little earlier, but most are false starts.**
+**14. District alarms come a little earlier, but most are false starts.**
 The CUSUM chart of finding 4, with the same settings, was run on all 145 category x district
 series. A district signal was fixed in advance as three or more districts alarming in the
 same direction within three months.
@@ -275,7 +294,7 @@ other signals the city never confirmed. All 27 signals were upward: district cou
 small and skewed, so a symmetric interval is crossed upward far more often (233 of 266
 alarms). The 2020 drops never showed up as district signals.
 
-**14. Toronto's auto thefts could not have warned of Montréal's surge.**
+**15. Toronto's auto thefts could not have warned of Montréal's surge.**
 Auto theft rose in both cities, but Montréal moved first. Toronto's first upward alarm came
 in September 2021, five months after Montréal's own. Its counts are published with a delay;
 assuming three months, the alarm would have reached Montréal eight months late.
@@ -375,7 +394,8 @@ and without scoring the newest three months
 - Upstream signals for vehicle theft, such as export data; another city's police records
   gave no earlier warning.
 - Re-test responses to alarms as new ones occur; four test alarms are too few to decide.
-- Prediction intervals that add up across the district hierarchy.
+- Joint intervals across districts, for capacity that can be shared by neighbouring districts
+  but not citywide.
 - Revision analysis once several monthly snapshots exist.
 
 ## Data source
