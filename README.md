@@ -48,13 +48,13 @@ A plan set at the 90th percentile, one month ahead, should be short in 10% of mo
 short in 14.5%: 21% for vehicle theft, 10% for robbery and mischief. With shortfalls weighted
 nine to one against spare capacity, it still costs half as much as planning on "last year plus
 20%". Raising the plan automatically after an alarm helped in 2020-2021 but not on the four
-alarms since, so it is not recommended. If each district plans to its own 90th percentile, the
-city holds 28% more capacity than a city plan with the same target.
+alarms since. District plans at their own 90th percentile add up to 28% more than a city plan
+with the same target.
 
-**7. Census features explain which districts are busy, not when.**
+**7. Census features explain differences between districts but do not improve forecasts.**
 Five 2021 census features explain 58-71% of the difference in rates between districts, except
-for vehicle theft (8%). But 85% of the month-adjusted variation is between districts, which a
-district's own history already captures, so they add little to a forecast.
+for vehicle theft (8%). Added to the pooled district model, they raised error by 0.3%: the
+model already learns each district's level from its history.
 
 **8. No earlier warning was found elsewhere.**
 Watching the 145 district series gave signals a month earlier for 4 of 13 city alarms, but 21

@@ -1,0 +1,25 @@
+period,horizon,arm,MASE,forecasts
+Origins from 2023,All horizons,Baseline,0.7702,33600
+Origins from 2023,All horizons,Baseline + census,0.7723,33600
+Origins from 2023,All horizons,Census instead of district,0.7796,33600
+Origins from 2023,1 month,Baseline,0.6873,5600
+Origins from 2023,1 month,Baseline + census,0.6885,5600
+Origins from 2023,1 month,Census instead of district,0.6896,5600
+Origins from 2023,3 months,Baseline,0.7791,5600
+Origins from 2023,3 months,Baseline + census,0.7807,5600
+Origins from 2023,3 months,Census instead of district,0.7872,5600
+Origins from 2023,6 months,Baseline,0.8117,5600
+Origins from 2023,6 months,Baseline + census,0.8153,5600
+Origins from 2023,6 months,Census instead of district,0.8249,5600
+All origins,All horizons,Baseline,0.7947,64680
+All origins,All horizons,Baseline + census,0.7957,64680
+All origins,All horizons,Census instead of district,0.7991,64680
+All origins,1 month,Baseline,0.7044,10780
+All origins,1 month,Baseline + census,0.7051,10780
+All origins,1 month,Census instead of district,0.7057,10780
+All origins,3 months,Baseline,0.8018,10780
+All origins,3 months,Baseline + census,0.8028,10780
+All origins,3 months,Census instead of district,0.8065,10780
+All origins,6 months,Baseline,0.8422,10780
+All origins,6 months,Baseline + census,0.8438,10780
+All origins,6 months,Census instead of district,0.8487,10780

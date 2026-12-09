@@ -31,6 +31,7 @@ STEPS = [
     "district_monitoring.py",  # do district alarms come before city alarms?
     "toronto_signal.py",  # would Toronto have warned of the vehicle-theft surge?
     "district_census.py", # 2021 census features by district
+    "census_forecast.py", # do census features improve district forecasts?
     "figures.py",
     "build_page.py",
 ]

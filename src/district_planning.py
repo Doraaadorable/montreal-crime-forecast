@@ -46,6 +46,10 @@ def district_score(d: pd.DataFrame, plan: pd.Series) -> dict:
     short = (d["y"] - plan).clip(lower=0)
     spare = (plan - d["y"]).clip(lower=0)
     out["cost"] = (TARGET * short + (1 - TARGET) * spare).sum() / d["scale"].sum()
+    # shortfall_rate counts district x category x month records; this counts category x
+    # months in which at least one district was short.
+    out["months_any_district_short"] = (d["y"] > plan).groupby(
+        [d["category"], d["cutoff"]]).any().mean()
     return out
 
 

@@ -1,3 +1,4 @@
 sample,n,median_growth_factor,districts_that_grew,r_squared,adj_r_squared,log_density_coef,log_density_p,pct_low_income_coef,pct_low_income_p,pct_no_diploma_coef,pct_no_diploma_p,pct_recent_immigrants_coef,pct_recent_immigrants_p,pct_lone_parent_coef,pct_lone_parent_p
 all 28,28,2.58,28,0.735,0.675,-0.17,0.061,0.413,0.0,-0.262,0.03,-0.118,0.029,0.077,0.499
 without downtown,26,2.47,26,0.658,0.573,-0.201,0.079,0.38,0.001,-0.259,0.06,-0.109,0.04,0.07,0.598
+without PDQ 3,27,2.51,27,0.737,0.675,-0.162,0.089,0.413,0.0,-0.269,0.03,-0.122,0.023,0.082,0.489

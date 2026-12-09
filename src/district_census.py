@@ -15,7 +15,8 @@ metro unit, PDQ 50, has no residents):
      characteristics? (log growth on the same variables, n = 28.)
 
 Pre-specified sensitivity: A and C without the two downtown districts (20 and 21), where
-many incidents involve non-residents, so rates per resident are inflated.
+many incidents involve non-residents, so rates per resident are inflated. Added later: A and
+C without PDQ 3, whose census areas were mostly assigned by incident location.
 
 Census variables: population density (log), share below the poverty line (market basket
 measure), share aged 25-64 without a high-school diploma, share of recent immigrants
@@ -47,6 +48,9 @@ GEO = ROOT / "data" / "geo" / "pdq_census_2021.csv"
 COVARIATES = ["log_density", "pct_low_income", "pct_no_diploma", "pct_recent_immigrants",
               "pct_lone_parent"]
 DOWNTOWN = [20, 21]
+# PDQ 3's boundary is truncated in the open data, so most of its areas were assigned by
+# where their incidents fall (src/district_census_prepare.py). Checked by leaving it out.
+FALLBACK_DISTRICT = [3]
 FULL_YEARS = range(2015, 2026)
 
 
@@ -73,13 +77,19 @@ def ols(df: pd.DataFrame, outcome: str) -> sm.regression.linear_model.Regression
     return smf.ols(f"{outcome} ~ " + " + ".join(COVARIATES), data=standardized(df)).fit(cov_type="HC3")
 
 
+def samples(geo: pd.DataFrame) -> list[tuple[str, pd.Series]]:
+    return [("all 28", geo["pdq"]),
+            ("without downtown", geo.loc[~geo["pdq"].isin(DOWNTOWN), "pdq"]),
+            ("without PDQ 3", geo.loc[~geo["pdq"].isin(FALLBACK_DISTRICT), "pdq"])]
+
+
 def between_districts(geo: pd.DataFrame, counts: pd.DataFrame) -> pd.DataFrame:
     year = counts["month"].str[:4].astype(int)
     annual = (counts[year.isin(FULL_YEARS)].groupby(["pdq", "category"])["count"].sum()
               / len(FULL_YEARS)).unstack()
     annual["All five"] = annual.sum(axis=1)
     rows = []
-    for sample, keep in [("all 28", geo["pdq"]), ("without downtown", geo.loc[~geo["pdq"].isin(DOWNTOWN), "pdq"])]:
+    for sample, keep in samples(geo):
         for cat in annual.columns:
             df = geo[geo["pdq"].isin(keep)].merge(annual[[cat]].rename(columns={cat: "n"}),
                                                   left_on="pdq", right_index=True)
@@ -133,7 +143,7 @@ def surge(geo: pd.DataFrame, counts: pd.DataFrame) -> pd.DataFrame:
     by_year = vt.groupby(["pdq", "year"])["count"].sum().unstack()
     growth = np.log(by_year[2023] / by_year[2019]).rename("log_growth")
     rows = []
-    for sample, keep in [("all 28", geo["pdq"]), ("without downtown", geo.loc[~geo["pdq"].isin(DOWNTOWN), "pdq"])]:
+    for sample, keep in samples(geo):
         df = geo[geo["pdq"].isin(keep)].merge(growth, left_on="pdq", right_index=True)
         fit = ols(df, "log_growth")
         row = {"sample": sample, "n": int(fit.nobs), "median_growth_factor": round(float(np.exp(df["log_growth"].median())), 2),

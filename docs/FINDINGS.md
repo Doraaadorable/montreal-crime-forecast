@@ -176,30 +176,41 @@ estimating its dispersion per category gives the best score.
 Swapping Poisson for negative binomial moves the score by 0.56. Swapping the top-down forecast
 for the pooled model moves it by less than 0.05.
 
-**10. Census features explain which districts are busy, not when.**
-Five 2021 census features, chosen in advance, were attached to the 28 districts with
-residents: population density, share below the poverty line, share without a high-school
-diploma, share of recent immigrants and share of lone-parent households. Variables built from
-crime counts, and ethnic composition, were left out on purpose.
+**10. Census features explain differences between districts but do not improve forecasts.**
+Five 2021 census features were chosen in advance for the 28 districts with residents:
+population density and the shares below the poverty line, without a high-school diploma,
+recent immigrants and lone-parent households. Variables built from crime counts, and ethnic
+composition, were excluded.
 
-Across districts, they explain much of the difference in incidents per resident. The poverty
-share carries most of it.
+Between districts, they explain much of the difference in incidents per resident, mostly
+through the poverty share. Leaving out PDQ 3, whose census areas were mostly placed by
+incident location, changes little.
 
-| Adjusted R², 2015-2025 rates | All 28 districts | Without downtown (26) |
-|---|---|---|
-| Robbery | 0.71 | 0.71 |
-| Mischief | 0.69 | 0.57 |
-| Break and enter | 0.68 | 0.55 |
-| Theft from vehicle | 0.58 | 0.31 |
-| Vehicle theft | 0.08 | -0.01 |
+| Adjusted R², 2015-2025 rates | All 28 | Without downtown (26) | Without PDQ 3 (27) |
+|---|---|---|---|
+| Robbery | 0.71 | 0.71 | 0.70 |
+| Mischief | 0.69 | 0.57 | 0.69 |
+| Break and enter | 0.68 | 0.55 | 0.67 |
+| Theft from vehicle | 0.58 | 0.31 | 0.58 |
+| Vehicle theft | 0.08 | -0.01 | 0.11 |
 
-They cannot help a forecast much. After citywide month effects, 85% of the variance in log
-monthly counts is between districts, which each district's own history already captures. The
-census features explain 43% of that district effect (30% in a random-intercept model), and
-nothing in the remaining 15% that a forecast has to predict. One pattern is worth noting:
-the 2019-2023 vehicle-theft surge grew more in districts with a higher poverty share
-(adjusted R² 0.68; 0.57 without downtown). With 28 districts and area-level data, these are
-associations between areas, not effects on people.
+To test forecasting value, the pooled model of finding 8 was refit on the 140 series of these
+districts three ways. Error ratios against the baseline, which already uses each district's
+history and ID, on origins from 2023, once the census had been published:
+
+| Error ratio vs baseline (95% interval) | All horizons | 1 month | 6 months |
+|---|---|---|---|
+| Baseline + census features | 1.003 (1.002-1.005) | 1.002 (0.999-1.003) | 1.005 (1.003-1.010) |
+| Census features instead of district ID | 1.012 (1.005-1.024) | 1.003 (0.998-1.010) | 1.016 (1.008-1.032) |
+
+Adding the features made forecasts slightly worse. After citywide month effects, 85% of the
+variance in log monthly counts is between districts, and each district's history already
+measures it. Replacing the district ID costs only 1.2%, so the features carry most of what the
+ID does. They would matter only for a district without a history.
+
+The 2019-2023 vehicle-theft surge grew more in districts with a higher poverty share (adjusted
+R² 0.68; 0.57 without downtown, 0.68 without PDQ 3). These are associations between areas,
+not effects on people.
 
 ![District census features](../figures/fig6_district_census.png)
 
@@ -234,10 +245,10 @@ plan built on the forecast costs half as much as one built on last year's count.
 margin on the forecast does about as well as the model's own interval, so the value is in the
 point forecast.
 
-**12. Changing the plan after an alarm did not help when tested on later alarms.**
+**12. Changing the plan after an alarm did not help on later alarms.**
 After each CUSUM alarm (finding 4), the plans made in the next three months could respond.
-Three responses were fixed in advance, along with the rule for choosing one: pick the best
-on forecast origins up to 2021 (9 alarms), then test it on origins from 2022 (4 alarms).
+Three responses and the rule for choosing among them were fixed in advance: pick the best on
+forecast origins up to 2021 (9 alarms), then test it on origins from 2022 (4 alarms).
 
 | Cost, one month ahead | 2020-2021 (choose) | 2022-2026 (test) |
 |---|---|---|
@@ -247,31 +258,33 @@ on forecast origins up to 2021 (9 alarms), then test it on origins from 2022 (4 
 | After any alarm, add the recent mean error | 0.274 | 0.164 |
 | Always plan to the 97.5th percentile | **0.196** | 0.179 |
 
-The chosen response raised cost in all four test alarms. By the time an alarm fired, the
-forecast had mostly caught up: in the three months after the test alarms, the usual plan was
-short in 2 of 12 months. Planning higher every month was best in the 2020-2021 shocks and
-worst afterwards. Four alarms cannot settle the question, but nothing here supports a
-mechanical response. An alarm is a reason to look at the series, not to change the plan
-automatically.
+The chosen response raised cost after all four test alarms. By the time an alarm fired, the
+forecast had mostly caught up: in the three months after each test alarm, the usual plan was
+short in 2 of 12 months. Planning higher every month was best during the 2020-2021 shocks and
+worst afterwards. An alarm should prompt a look at the series, not an automatic change to the
+plan.
 
-**13. If each district plans for itself, the city holds 28% more capacity.**
-District 90th percentiles do not add up to the city's: a busy month in one district is
-partly offset by a quiet one elsewhere. One month ahead, from April 2020:
+**13. District plans and a city plan cannot both meet their target.**
+District 90th percentiles add up to more than the city's 90th percentile, because busy and
+quiet districts partly offset each other. Two plans were compared one month ahead, from April
+2020: each district at its own 90th percentile (pooled model with a negative binomial
+interval, finding 9), and the city at the 90th percentile of its ETS forecast.
 
-| 90th percentile plans, one month ahead | Months short | Spare capacity | Cost |
+| 90th percentile plans, one month ahead | Short | Spare capacity | Cost |
 |---|---|---|---|
-| **City level** | | | |
+| **City, share of category-months** | | | |
 | City plan | 14% | 15% | **0.17** |
-| Each district's own plan, summed | 0% | 46% | 0.34 |
-| **District level** | | | |
+| District plans, summed | 0% | 46% | 0.34 |
+| **Districts, share of district-category-months** | | | |
 | Each district's own plan | 8% | 49% | **0.18** |
 | City plan split by forecast share | 32% | 22% | 0.25 |
 
-District plans use the best district intervals (finding 9) and are short in 8% of months, close
-to the 10% target. Summed, they hold 28% more than the city plan (24% for vehicle theft, 43%
-for robbery) and the city is never short. Splitting the city plan instead leaves a district
-short in one month out of three. How much capacity can move between districts decides which
-plan is right.
+Summed, the district plans hold 28% more than the city plan, and the city is never short.
+Splitting the city plan leaves 32% of district-category-months short instead of 8%. With 29
+districts, some district is short in most months either way (84% and 100% of
+category-months). The two plans also use different models, so 28% is the gap between these
+two plans, not a clean estimate of what sharing capacity saves; that needs one joint forecast
+for all districts.
 
 ## Earlier warning
 
@@ -370,6 +383,14 @@ and without scoring the newest three months
   the original method would return an infinite interval, this one is capped at the largest past
   error, which affected 6% of 95% intervals and no 80% intervals.
 - **Volume bands.** Set from the first five years, before any forecast is scored.
+- **Census features.** 2021 census variables by dissemination area, assigned to police
+  districts through 2016 area locations and the district boundaries
+  (`src/district_census_prepare.py`).
+- **Toronto.** Toronto Police auto theft occurrences, counted once per occurrence by month of
+  occurrence.
+- **Designed before running.** The census forecasting test and findings 12 to 15 were
+  committed as code before their first run; the commit history shows each design and its
+  results separately.
 
 ## Limitations
 
@@ -386,16 +407,19 @@ and without scoring the newest three months
 - Toronto counts are as published in December 2026 and the publication delay is assumed;
   what a planner could actually have seen at the time may have differed.
 - Census features are matched to districts through 2016 dissemination areas, which cover 97%
-  of the 2021 population. The PDQ 3 boundary is truncated in the open data, so its areas are
-  assigned by where their incidents fall.
+  of the 2021 population. The PDQ 3 boundary is truncated in the open data, so 191 areas
+  (136 of them in PDQ 3) are assigned by where their incidents fall. Where both methods
+  apply they agree for 99% of areas, but that check cannot cover the fallback areas
+  themselves; finding 10 is therefore also reported without PDQ 3.
+- District shares are weighted by total population, so the education, immigration and
+  household shares approximate their true bases (adults 25-64, residents, households).
 
 ## Next steps
 
 - Upstream signals for vehicle theft, such as export data; another city's police records
   gave no earlier warning.
 - Re-test responses to alarms as new ones occur; four test alarms are too few to decide.
-- Joint intervals across districts, for capacity that can be shared by neighbouring districts
-  but not citywide.
+- One joint forecast for all districts, to measure what sharing capacity between them saves.
 - Revision analysis once several monthly snapshots exist.
 
 ## Data source

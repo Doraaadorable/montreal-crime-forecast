@@ -88,6 +88,21 @@ def datastore(resource: str, fields: str | None = None, page: int = 5000) -> pd.
             return pd.DataFrame(rows).drop(columns="_id", errors="ignore")
 
 
+def district_table(assign: pd.DataFrame) -> pd.DataFrame:
+    """Population-weighted district shares. Each variable uses its own denominator: the
+    population of the areas where that variable is reported. The weights are total
+    population, so the education, immigration and household shares are approximations
+    (their true bases are adults 25-64, all residents, and households)."""
+    a = assign.dropna(subset=["pdq"]).copy()
+    a["pdq"] = a["pdq"].astype(int)
+    shares = list(CENSUS_VARIABLES.values())
+    numerator = a[shares].multiply(a["population"], axis=0).groupby(a["pdq"]).sum()
+    denominator = a[shares].notna().multiply(a["population"], axis=0).groupby(a["pdq"]).sum()
+    district = (numerator / denominator).join(a.groupby("pdq")[["population", "area_km2"]].sum())
+    district["density_per_km2"] = district["population"] / district["area_km2"]
+    return district.reset_index().round(3)
+
+
 def main(gdb_zip: str, points_csv: str | None = None) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
 
@@ -151,16 +166,7 @@ def main(gdb_zip: str, points_csv: str | None = None) -> None:
             "pdq", "method"]].to_csv(
         OUT / "census_da_2021.csv", index=False)
 
-    a = assign.dropna(subset=["pdq"]).copy()
-    a["pdq"] = a["pdq"].astype(int)
-    shares = list(CENSUS_VARIABLES.values())
-    weighted = a[shares].multiply(a["population"], axis=0)
-    weighted["pdq"], weighted["w"] = a["pdq"], a[shares].notna().mul(a["population"], axis=0).iloc[:, 0]
-    by = weighted.groupby("pdq")
-    district = (by[shares].sum().div(by["w"].sum(), axis=0)
-                .join(a.groupby("pdq")[["population", "area_km2"]].sum()))
-    district["density_per_km2"] = district["population"] / district["area_km2"]
-    district = district.reset_index().round(3)
+    district = district_table(assign)
     district.to_csv(OUT / "pdq_census_2021.csv", index=False)
 
     meta = {"created_utc": f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ}",
