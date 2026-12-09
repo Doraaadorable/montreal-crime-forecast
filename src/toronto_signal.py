@@ -83,6 +83,30 @@ def toronto_alarms(tor: pd.Series, first_origin: pd.Timestamp) -> pd.DataFrame:
     return cusum_alarms(z)
 
 
+def figure(mtl: pd.Series, tor: pd.Series, toronto_first: pd.Timestamp) -> None:
+    import matplotlib.pyplot as plt
+
+    import figures
+
+    fig, ax = plt.subplots(figsize=(10, 4.2))
+    colors = {"Montréal": figures.MODEL_COLORS["AutoETS"], "Toronto": figures.INK}
+    for (name, s), alarm in zip({"Montréal": mtl.loc[:"2026-10-01"], "Toronto": tor}.items(),
+                                [MONTREAL_FIRST_UPWARD_ALARM, toronto_first]):
+        rolling = s.rolling(12).sum().dropna()
+        index = rolling / rolling.loc["2019-12-01"] * 100
+        ax.plot(index.index, index, color=colors[name], lw=2, label=name)
+        ax.plot([alarm], [index.loc[alarm]], "o", color=colors[name], ms=7)
+        ax.annotate(f"{name} first alarm\n{alarm:%b %Y}", (alarm, index.loc[alarm]),
+                    xytext=(-95 if name == "Montréal" else 12, 18 if name == "Montréal" else -28),
+                    textcoords="offset points", fontsize=9, color=colors[name])
+    ax.axhline(100, color=figures.MUTED, lw=0.8)
+    ax.set_ylabel("Last 12 months, 2019 = 100")
+    ax.set_title("Toronto's auto thefts rose after Montréal's, so they could not warn of the surge")
+    ax.legend(frameon=False, loc="upper left")
+    fig.tight_layout()
+    figures.save(fig, "fig7_toronto_signal.png")
+
+
 def main() -> None:
     mtl, tor = montreal_series(), toronto_series()
     long = pd.read_parquet(RESULTS / "backtest_forecasts.parquet")
@@ -145,6 +169,8 @@ def main() -> None:
     yearly = yearly.groupby(yearly.index.year).sum()
     yearly = yearly[yearly.index <= 2025]
     (yearly / yearly.loc[2019] * 100).round(0).to_csv(RESULTS / "toronto_yearly_index.csv")
+
+    figure(mtl, tor, up[up["month"] >= "2020-01-01"]["month"].min())
 
     pd.set_option("display.width", 200)
     print(table.pivot_table(index=["delay", "method"], columns="period", values="MASE",

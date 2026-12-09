@@ -55,6 +55,11 @@ Five 2021 census features explain 58-71% of the difference in rates between dist
 for vehicle theft (8%). But 85% of the month-adjusted variation is between districts, which a
 district's own history already captures, so they add little to a forecast.
 
+**8. No earlier warning was found elsewhere.**
+Watching the 145 district series gave signals a month earlier for 4 of 13 city alarms, but 21
+of 27 district signals were never confirmed. Toronto's auto thefts rose five months after
+Montréal's, so they could not have warned of the surge.
+
 ## Which differences are real
 
 Error ratios with 95% intervals from a block bootstrap over the 77 forecast origins. Below 1
@@ -146,4 +151,6 @@ setting outside the repository; the font is now bundled.
 
 Data: [Actes criminels](https://donnees.montreal.ca/dataset/actes-criminels), Service de police
 de la Ville de Montréal, Ville de Montréal open data portal,
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code: [MIT](LICENSE).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Also Toronto Police Service auto
+theft counts (Open Government Licence - Toronto) and 2021 census variables by district; see
+`docs/FINDINGS.md`. Code: [MIT](LICENSE).

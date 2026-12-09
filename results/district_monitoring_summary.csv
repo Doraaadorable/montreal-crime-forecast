@@ -1,0 +1,12 @@
+,value
+district_series,145.0
+months_monitored,77.0
+district_alarms,266.0
+district_alarms_per_series_per_year,0.286
+city_alarms,13.0
+city_alarms_preceded_by_signal,5.0
+city_alarms_signal_earlier,4.0
+median_signal_lead_months,1.0
+city_alarms_single_district_earlier,6.0
+signal_episodes,27.0
+signal_episodes_unconfirmed,21.0

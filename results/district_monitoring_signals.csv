@@ -1,0 +1,28 @@
+category,direction,start,end,confirmed_by_city
+Break and enter,above forecast,2021-05,2021-05,False
+Break and enter,above forecast,2021-08,2021-12,False
+Break and enter,above forecast,2022-05,2022-10,True
+Break and enter,above forecast,2023-05,2023-06,False
+Break and enter,above forecast,2023-10,2023-12,False
+Break and enter,above forecast,2025-09,2025-11,False
+Mischief,above forecast,2020-02,2020-04,False
+Mischief,above forecast,2020-12,2020-12,False
+Mischief,above forecast,2021-06,2021-06,False
+Mischief,above forecast,2022-02,2022-06,False
+Mischief,above forecast,2023-02,2023-04,False
+Mischief,above forecast,2023-11,2024-06,True
+Mischief,above forecast,2024-10,2024-12,False
+Mischief,above forecast,2025-04,2025-06,False
+Robbery,above forecast,2021-10,2021-12,False
+Robbery,above forecast,2023-11,2023-12,False
+Theft from vehicle,above forecast,2020-10,2021-02,False
+Theft from vehicle,above forecast,2021-04,2021-06,True
+Theft from vehicle,above forecast,2021-09,2021-11,True
+Theft from vehicle,above forecast,2022-02,2022-05,False
+Theft from vehicle,above forecast,2025-05,2025-06,False
+Theft from vehicle,above forecast,2025-10,2025-10,False
+Theft from vehicle,above forecast,2025-12,2025-12,False
+Vehicle theft,above forecast,2020-09,2020-12,False
+Vehicle theft,above forecast,2021-06,2022-02,True
+Vehicle theft,above forecast,2022-04,2022-11,True
+Vehicle theft,above forecast,2023-07,2023-07,False

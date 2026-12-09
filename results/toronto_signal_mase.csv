@@ -1,0 +1,31 @@
+delay,period,method,MASE,forecasts
+3-month delay,All target months,Same month last year,2.089,462
+3-month delay,All target months,Own growth,1.557,462
+3-month delay,All target months,Toronto growth,1.942,462
+3-month delay,All target months,Average growth,1.637,462
+3-month delay,All target months,ETS,1.457,462
+3-month delay,2020 to 2022,Same month last year,2.674,201
+3-month delay,2020 to 2022,Own growth,2.135,201
+3-month delay,2020 to 2022,Toronto growth,2.406,201
+3-month delay,2020 to 2022,Average growth,2.155,201
+3-month delay,2020 to 2022,ETS,1.804,201
+3-month delay,2023 on,Same month last year,1.638,261
+3-month delay,2023 on,Own growth,1.112,261
+3-month delay,2023 on,Toronto growth,1.585,261
+3-month delay,2023 on,Average growth,1.238,261
+3-month delay,2023 on,ETS,1.19,261
+1-month delay,All target months,Same month last year,2.089,462
+1-month delay,All target months,Own growth,1.557,462
+1-month delay,All target months,Toronto growth,1.761,462
+1-month delay,All target months,Average growth,1.563,462
+1-month delay,All target months,ETS,1.457,462
+1-month delay,2020 to 2022,Same month last year,2.674,201
+1-month delay,2020 to 2022,Own growth,2.135,201
+1-month delay,2020 to 2022,Toronto growth,2.27,201
+1-month delay,2020 to 2022,Average growth,2.095,201
+1-month delay,2020 to 2022,ETS,1.804,201
+1-month delay,2023 on,Same month last year,1.638,261
+1-month delay,2023 on,Own growth,1.112,261
+1-month delay,2023 on,Toronto growth,1.369,261
+1-month delay,2023 on,Average growth,1.153,261
+1-month delay,2023 on,ETS,1.19,261

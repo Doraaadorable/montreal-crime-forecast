@@ -254,6 +254,49 @@ worst afterwards. Four alarms cannot settle the question, but nothing here suppo
 mechanical response. An alarm is a reason to look at the series, not to change the plan
 automatically.
 
+## Earlier warning
+
+**13. District alarms come a little earlier, but most are false starts.**
+The CUSUM chart of finding 4, with the same settings, was run on all 145 category x district
+series. A district signal was fixed in advance as three or more districts alarming in the
+same direction within three months.
+
+| District monitoring, 77 months | |
+|---|---|
+| District alarms | 266 (0.29 per series per year) |
+| City alarms preceded by a district signal (6 months before) | 5 of 13 |
+| ... of which the signal came earlier | 4, median 1 month |
+| District signals with no city alarm within 6 months | 21 of 27 |
+
+For the vehicle-theft surge, no district signal came in the 6 months before the city alarm
+of April 2021. Four districts alarmed between September and December 2020, but that signal
+ended four months before the city alarm, and acting on it would have meant acting on 20
+other signals the city never confirmed. All 27 signals were upward: district counts are
+small and skewed, so a symmetric interval is crossed upward far more often (233 of 266
+alarms). The 2020 drops never showed up as district signals.
+
+**14. Toronto's auto thefts could not have warned of Montréal's surge.**
+Auto theft rose in both cities, but Montréal moved first. Toronto's first upward alarm came
+in September 2021, five months after Montréal's own. Its counts are published with a delay;
+assuming three months, the alarm would have reached Montréal eight months late.
+
+As a forecast input, Toronto's recent growth did worse than Montréal's own.
+
+| Vehicle theft, MASE | All months | 2020-2022 | 2023 on |
+|---|---|---|---|
+| ETS | **1.46** | **1.80** | 1.19 |
+| Last year x Montréal's own growth | 1.56 | 2.14 | **1.11** |
+| Last year x average of both growths | 1.64 | 2.16 | 1.24 |
+| Last year x Toronto's growth | 1.94 | 2.41 | 1.59 |
+| Same month last year | 2.09 | 2.67 | 1.64 |
+
+Toronto's growth against Montréal's own: error ratio 1.25 (95% interval 1.02 to 1.66). With a
+one-month delay, the best case, it is still worse (1.13, 0.97 to 1.45). An early signal would
+have to come from further upstream, such as vehicle exports, not from another city's police
+records.
+
+![Toronto and Montréal](../figures/fig7_toronto_signal.png)
+
 ## Which differences are real
 
 Error ratios with 95% intervals from a moving-block bootstrap over the 77 origins, in blocks of
@@ -321,13 +364,16 @@ and without scoring the newest three months
 - Five districts merged into neighbours during the period (24 into 26, 11 into 9, 33 into 31,
   22 into 21, 55 into 5). Their history is mapped to today's boundaries.
 - "Offences causing death" (two or three a month) is excluded as too sparse.
+- Toronto counts are as published in December 2026 and the publication delay is assumed;
+  what a planner could actually have seen at the time may have differed.
 - Census features are matched to districts through 2016 dissemination areas, which cover 97%
   of the 2021 population. The PDQ 3 boundary is truncated in the open data, so its areas are
   assigned by where their incidents fall.
 
 ## Next steps
 
-- External signals for vehicle theft, since the series' own past gave no warning.
+- Upstream signals for vehicle theft, such as export data; another city's police records
+  gave no earlier warning.
 - Re-test responses to alarms as new ones occur; four test alarms are too few to decide.
 - Prediction intervals that add up across the district hierarchy.
 - Revision analysis once several monthly snapshots exist.
@@ -337,6 +383,13 @@ and without scoring the newest three months
 [Actes criminels](https://donnees.montreal.ca/dataset/actes-criminels), Service de police de la
 Ville de Montréal, Ville de Montréal open data portal,
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Auto Theft Open Data, Toronto Police Service Public Safety Data Portal, Open Government
+Licence - Toronto. Monthly counts in `data/external`.
+
+2021 census variables by dissemination area and police district boundaries, Ville de Montréal
+open data portal; 2016 dissemination area boundaries, Statistics Canada. District table in
+`data/geo`.
 
 ## Reference
 

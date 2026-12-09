@@ -3,7 +3,8 @@
 Usage:
     python src/run_all.py                  # download, then every analysis step
     python src/run_all.py --skip-download  # reuse data/raw/actes_criminels.csv, or rebuild
-                                           # the data from the frozen snapshot if it is absent
+                                           # the data from the frozen snapshot if it is absent,
+                                           # and the committed Toronto counts
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parent
 STEPS = [
     "download_data.py",   # incident records from the open data API
+    "download_toronto.py",  # Toronto auto theft counts, for toronto_signal.py
     "backtest.py",        # citywide rolling-origin forecasts
     "calibrate.py",       # conformal recalibration of intervals
     "hierarchy.py",       # district hierarchy and reconciliation
@@ -25,13 +27,16 @@ STEPS = [
     "planning.py",        # capacity plans
     "monitoring.py",      # CUSUM alarms on forecast errors
     "alarm_response.py",  # does changing the plan after an alarm help?
+    "district_monitoring.py",  # do district alarms come before city alarms?
+    "toronto_signal.py",  # would Toronto have warned of the vehicle-theft surge?
     "district_census.py", # 2021 census features by district
     "figures.py",
     "build_page.py",
 ]
 
 if __name__ == "__main__":
-    steps = STEPS[1:] if "--skip-download" in sys.argv else STEPS
+    steps = ([s for s in STEPS if not s.startswith("download")]
+             if "--skip-download" in sys.argv else STEPS)
     for step in steps:
         start = time.time()
         print(f"== {step}", flush=True)

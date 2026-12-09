@@ -1,0 +1,14 @@
+category,city_alarm,direction,signal_lead_months,single_district_lead_months
+Break and enter,2020-05,below forecast,,
+Break and enter,2021-02,below forecast,,
+Break and enter,2022-05,above forecast,0.0,6.0
+Mischief,2020-04,below forecast,,
+Mischief,2023-12,above forecast,1.0,3.0
+Robbery,2025-06,above forecast,,0.0
+Theft from vehicle,2020-02,above forecast,,0.0
+Theft from vehicle,2020-05,below forecast,,
+Theft from vehicle,2021-07,above forecast,3.0,6.0
+Vehicle theft,2021-02,below forecast,,
+Vehicle theft,2021-04,above forecast,,6.0
+Vehicle theft,2021-07,above forecast,1.0,2.0
+Vehicle theft,2022-05,above forecast,1.0,6.0

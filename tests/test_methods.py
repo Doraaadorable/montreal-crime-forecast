@@ -116,3 +116,14 @@ def test_district_census_table():
     assert not [c for c in geo.columns if any(b in c.lower() for b in banned)]
     shares = [c for c in COVARIATES if c.startswith("pct_")]
     assert ((geo[shares] >= 0) & (geo[shares] <= 100)).all().all()
+
+
+def test_growth_uses_only_months_up_to_the_origin():
+    from toronto_signal import growth
+
+    months = pd.date_range("2019-01-01", periods=24, freq="MS")
+    s = pd.Series([10.0] * 12 + [20.0] * 12, index=months)
+    assert np.isclose(growth(s, months[-1]), np.log(2))
+    s.iloc[-1] = 1000.0  # a later month must not change the growth at an earlier origin
+    assert np.isclose(growth(s, months[-2]), np.log(2))
+    assert np.isnan(growth(s, months[-1] + pd.DateOffset(months=1)))

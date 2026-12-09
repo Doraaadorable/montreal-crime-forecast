@@ -1,0 +1,11 @@
+{
+  "source": "https://data.torontopolice.on.ca/ (Auto Theft Open Data)",
+  "layer": "https://services.arcgis.com/S9th0jAJ7bqgIRjw/arcgis/rest/services/Auto_Theft_Open_Data/FeatureServer/0",
+  "licence": "Open Government Licence - Toronto",
+  "downloaded_utc": "2026-12-09T05:51:55Z",
+  "rows": 82746,
+  "occurrences": 74604,
+  "first_month": "2014-01",
+  "last_month": "2026-09",
+  "sha256_monthly_csv": "1e1658642b421d7c9e3b3a95c1ed8fcee8134b16530dbbb8863b892df4d1dbb0"
+}

@@ -1,0 +1,9 @@
+delay,comparison,error_ratio,ci_low,ci_high,verdict
+3-month delay,Toronto growth / Own growth,1.247,1.02,1.658,B better
+3-month delay,Toronto growth / ETS,1.333,0.994,1.821,not distinguishable
+3-month delay,Average growth / Own growth,1.052,0.933,1.237,not distinguishable
+3-month delay,Own growth / ETS,1.069,0.872,1.212,not distinguishable
+1-month delay,Toronto growth / Own growth,1.131,0.967,1.446,not distinguishable
+1-month delay,Toronto growth / ETS,1.208,0.958,1.556,not distinguishable
+1-month delay,Average growth / Own growth,1.004,0.921,1.16,not distinguishable
+1-month delay,Own growth / ETS,1.069,0.872,1.212,not distinguishable

@@ -99,7 +99,7 @@ def main() -> None:
 
     def confirmed(row) -> bool:
         c = city[(city["category"] == row["category"]) & (city["direction"] == row["direction"])]
-        return bool(((c["month"] - row["start"]).abs() <= pd.Timedelta(days=31 * LOOKBACK)).any())
+        return bool(((c["month"] - pd.Timestamp(row["start"])).abs() <= np.timedelta64(31 * LOOKBACK, "D")).any())
     sig["confirmed_by_city"] = sig.apply(confirmed, axis=1) if len(sig) else []
 
     summary = pd.Series({
