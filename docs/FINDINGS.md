@@ -246,9 +246,9 @@ By year the share was 20% in 2020, 25% in 2021, and 8% to 10% in 2023 to 2025.
 | ETS forecast, no margin | 51.7% | 5% | 0.403 |
 
 Spare capacity is the amount planned above what happened, as a share of actual incidents. A
-plan built on the forecast costs half as much as one built on last year's count. A flat 20%
-margin on the forecast does about as well as the model's own interval, so the value is in the
-point forecast.
+plan built on the forecast costs half as much as one built on last year's count. Without a margin the forecast
+is short in half of the months. A flat 20% margin on the forecast does about as well as the
+model's own interval, so the margin matters more than how it is set.
 
 **12. Changing the plan after an alarm did not help on later alarms.**
 After each CUSUM alarm (finding 4), the plans made in the next three months could respond.
@@ -263,9 +263,9 @@ forecast origins up to 2021 (9 alarms), then test it on origins from 2022 (4 ala
 | After any alarm, add the recent mean error | 0.274 | 0.164 |
 | Always plan to the 97.5th percentile | **0.196** | 0.179 |
 
-The chosen response raised cost after all four test alarms. By the time an alarm fired, the
-forecast had mostly caught up: in the three months after each test alarm, the usual plan was
-short in 2 of 12 months. Planning higher every month was best during the 2020-2021 shocks and
+The chosen response raised cost after all four test alarms. In the three months after each
+test alarm, the usual plan was short in 2 of 12 months, which suggests the forecast had mostly
+caught up by the time an alarm fired. Planning higher every month was best during the 2020-2021 shocks and
 worst afterwards. An alarm should prompt a look at the series, not an automatic change to the
 plan.
 
