@@ -24,6 +24,7 @@ STEPS = [
     "adaptation.py",      # short-memory ETS
     "planning.py",        # capacity plans
     "monitoring.py",      # CUSUM alarms on forecast errors
+    "district_census.py", # 2021 census features by district
     "figures.py",
     "build_page.py",
 ]

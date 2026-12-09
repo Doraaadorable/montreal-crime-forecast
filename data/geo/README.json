@@ -1,0 +1,39 @@
+{
+  "created_utc": "2026-12-09T05:29:49Z",
+  "pdq_boundaries": "donnees.montreal.ca datastore d3836ea6-8a74-444c-8a82-a48dec91d8f0",
+  "census": "donnees.montreal.ca datastore 61954b72-c0f5-48dc-8d86-0b66db744170 (2021 census by DA)",
+  "da_locations": "https://ftp.maps.canada.ca/pub/statcan_statcan/Census_Recensement/dissemination_areas/dissemination_areas_en.gdb.zip (2016 boundaries)",
+  "incident_points": "donnees.montreal.ca datastore c6f482bf-bf0f-4960-8b2f-9982c211addd",
+  "variables": {
+    "MPC21": "pct_low_income",
+    "pct_sansdiplome25_64": "pct_no_diploma",
+    "pct_immigrantrecent": "pct_recent_immigrants",
+    "pct_monoparentale": "pct_lone_parent"
+  },
+  "excluded": [
+    "nb_atre_crimes",
+    "nb_mefait",
+    "Score_securite",
+    "ACP_securite",
+    "Indice_emv",
+    "niveau",
+    "nb_Collisions",
+    "pct_identiteautoch_minorite"
+  ],
+  "das_2021": 3228,
+  "population_2021": 2004265,
+  "das_without_2016_code": 43,
+  "population_without_2016_code": 57671,
+  "pdq_boundaries_truncated": [
+    3
+  ],
+  "das_by_method": {
+    "boundary": 2994,
+    "incident vote": 191,
+    "no 2016 location": 43
+  },
+  "boundary_vs_incident_vote_agreement": 0.9916,
+  "das_compared": 2862,
+  "population_assigned_share": 0.9712,
+  "da_area_km2_total": 626.4
+}

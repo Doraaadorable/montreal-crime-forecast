@@ -49,6 +49,11 @@ short in 14.5%: 21% for vehicle theft, 10% for robbery and mischief. With shortf
 nine to one against spare capacity, it still costs half as much as planning on "last year plus
 20%".
 
+**7. Census features explain which districts are busy, not when.**
+Five 2021 census features explain 58-71% of the difference in rates between districts, except
+for vehicle theft (8%). But 85% of the month-adjusted variation is between districts, which a
+district's own history already captures, so they add little to a forecast.
+
 ## Which differences are real
 
 Error ratios with 95% intervals from a block bootstrap over the 77 forecast origins. Below 1
@@ -98,6 +103,9 @@ pip install -r requirements.txt
 python src/run_all.py                   # downloads today's data, then runs every step
 pytest                                  # method checks, no data needed
 ```
+
+The district census table in `data/geo` is committed. Rebuilding it needs geopandas and the
+Statistics Canada boundary file; see `src/district_census_prepare.py`.
 
 The city replaces this file daily and keeps no earlier versions, so the 15 November 2026
 download used here (`data/manifest.json`) can no longer be retrieved. The analysis only uses

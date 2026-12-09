@@ -104,3 +104,15 @@ def test_frozen_snapshot_holds_every_incident_of_the_recorded_download():
     incidents = incidents_from_snapshot(frozen_snapshot())
     assert len(incidents) == manifest["rows"]
     assert incidents["DATE"].min() == pd.Timestamp(manifest["first_incident_date"][:7] + "-01")
+
+
+def test_district_census_table():
+    from district_census import COVARIATES, GEO
+
+    geo = pd.read_csv(GEO)
+    assert geo["pdq"].nunique() == len(geo) == 28
+    assert 50 not in set(geo["pdq"])  # the metro unit has no residents
+    banned = ("crime", "incident", "visible_minority", "ethnic")
+    assert not [c for c in geo.columns if any(b in c.lower() for b in banned)]
+    shares = [c for c in COVARIATES if c.startswith("pct_")]
+    assert ((geo[shares] >= 0) & (geo[shares] <= 100)).all().all()

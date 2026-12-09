@@ -176,9 +176,36 @@ estimating its dispersion per category gives the best score.
 Swapping Poisson for negative binomial moves the score by 0.56. Swapping the top-down forecast
 for the pooled model moves it by less than 0.05.
 
+**10. Census features explain which districts are busy, not when.**
+Five 2021 census features, chosen in advance, were attached to the 28 districts with
+residents: population density, share below the poverty line, share without a high-school
+diploma, share of recent immigrants and share of lone-parent households. Variables built from
+crime counts, and ethnic composition, were left out on purpose.
+
+Across districts, they explain much of the difference in incidents per resident. The poverty
+share carries most of it.
+
+| Adjusted R², 2015-2025 rates | All 28 districts | Without downtown (26) |
+|---|---|---|
+| Robbery | 0.71 | 0.71 |
+| Mischief | 0.69 | 0.57 |
+| Break and enter | 0.68 | 0.55 |
+| Theft from vehicle | 0.58 | 0.31 |
+| Vehicle theft | 0.08 | -0.01 |
+
+They cannot help a forecast much. After citywide month effects, 85% of the variance in log
+monthly counts is between districts, which each district's own history already captures. The
+census features explain 43% of that district effect (30% in a random-intercept model), and
+nothing in the remaining 15% that a forecast has to predict. One pattern is worth noting:
+the 2019-2023 vehicle-theft surge grew more in districts with a higher poverty share
+(adjusted R² 0.68; 0.57 without downtown). With 28 districts and area-level data, these are
+associations between areas, not effects on people.
+
+![District census features](../figures/fig6_district_census.png)
+
 ## Planning
 
-**10. Plans built on the forecasts fall short more often than intended.**
+**11. Plans built on the forecasts fall short more often than intended.**
 Suppose workload scales with recorded incidents and running short costs nine times as much as
 holding spare capacity. The plan that fits those costs is the 90th percentile of the forecast,
 which should be short in 10% of months. One month ahead, it was short in 14.5%.
@@ -274,6 +301,9 @@ and without scoring the newest three months
 - Five districts merged into neighbours during the period (24 into 26, 11 into 9, 33 into 31,
   22 into 21, 55 into 5). Their history is mapped to today's boundaries.
 - "Offences causing death" (two or three a month) is excluded as too sparse.
+- Census features are matched to districts through 2016 dissemination areas, which cover 97%
+  of the 2021 population. The PDQ 3 boundary is truncated in the open data, so its areas are
+  assigned by where their incidents fall.
 
 ## Next steps
 

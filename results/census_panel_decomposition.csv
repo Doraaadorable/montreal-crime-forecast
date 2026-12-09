@@ -1,0 +1,10 @@
+measure,value
+"R2, month effects only",0.089
+"R2, month + district fixed effects",0.86
+"R2, month + five census variables",0.42
+Share of the district effect explained by census variables,0.429
+"Between-district variance, random intercept, no covariates",0.237
+"Between-district variance, random intercept, with census variables",0.166
+Reduction in between-district variance,0.297
+"Residual (within-district, month-to-month) variance",0.042
+Share of month-adjusted variance that is between districts,0.847
