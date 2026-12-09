@@ -203,10 +203,15 @@ history and ID, on origins from 2023, once the census had been published:
 | Baseline + census features | 1.003 (1.002-1.005) | 1.002 (0.999-1.003) | 1.005 (1.003-1.010) |
 | Census features instead of district ID | 1.012 (1.005-1.024) | 1.003 (0.998-1.010) | 1.016 (1.008-1.032) |
 
-Adding the features made forecasts slightly worse. After citywide month effects, 85% of the
-variance in log monthly counts is between districts, and each district's history already
-measures it. Replacing the district ID costs only 1.2%, so the features carry most of what the
-ID does. They would matter only for a district without a history.
+For districts with a history, the features brought no gain. After citywide month effects,
+85% of the variance in log monthly counts is between districts, and each district's history
+already measures it. Replacing the district ID costs 1.2%, but that model still sees each
+district's past counts, and five fixed features can identify a district almost as well as its
+ID. Whether census features help in districts with little or no history remains open.
+
+The census was published in 2022, but the district table used here was built in 2026, with
+some areas placed by incident location, so a forecaster in 2023 would not have had exactly
+this table.
 
 The 2019-2023 vehicle-theft surge grew more in districts with a higher poverty share (adjusted
 R² 0.68; 0.57 without downtown, 0.68 without PDQ 3). These are associations between areas,
@@ -264,7 +269,7 @@ short in 2 of 12 months. Planning higher every month was best during the 2020-20
 worst afterwards. An alarm should prompt a look at the series, not an automatic change to the
 plan.
 
-**13. District plans and a city plan cannot both meet their target.**
+**13. Splitting the city plan increased district shortfalls.**
 District 90th percentiles add up to more than the city's 90th percentile, because busy and
 quiet districts partly offset each other. Two plans were compared one month ahead, from April
 2020: each district at its own 90th percentile (pooled model with a negative binomial

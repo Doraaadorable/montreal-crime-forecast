@@ -53,8 +53,8 @@ with the same target.
 
 **7. Census features explain differences between districts but do not improve forecasts.**
 Five 2021 census features explain 58-71% of the difference in rates between districts, except
-for vehicle theft (8%). Added to the pooled district model, they raised error by 0.3%: the
-model already learns each district's level from its history.
+for vehicle theft (8%). Added to the pooled district model, they raised error by 0.3%. For
+districts with a history, they add nothing the model does not already learn.
 
 **8. No earlier warning was found elsewhere.**
 Watching the 145 district series gave signals a month earlier for 4 of 13 city alarms, but 21
