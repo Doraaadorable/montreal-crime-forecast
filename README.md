@@ -107,46 +107,26 @@ versions of recent months may have differed.
 
 ```bash
 pip install -r requirements.txt
-python src/run_all.py                   # downloads today's data, then runs every step
+python src/run_all.py --skip-download   # about 30 minutes on 4 cores
+python src/verify_outputs.py            # compares every output with the recorded hashes
 pytest                                  # method checks, no data needed
 ```
 
-The district census table in `data/geo` is committed. Rebuilding it needs geopandas and the
-Statistics Canada boundary file; see `src/district_census_prepare.py`.
+The city replaces the source file daily, so the 15 November 2026 download can no longer be
+retrieved. The analysis needs only each incident's month, category and district; those counts
+are committed in `data/snapshots/2026-11-15.csv.gz`, and `--skip-download` rebuilds the data
+from them. Without the flag, `run_all.py` downloads the current file and recent numbers shift.
+Toronto counts (`data/external`) and the district census table (`data/geo`) are also
+committed; rebuilding the census table needs geopandas and a Statistics Canada boundary file
+(`src/district_census_prepare.py`).
 
-The city replaces this file daily and keeps no earlier versions, so the 15 November 2026
-download used here (`data/manifest.json`) can no longer be retrieved. The analysis only uses
-each incident's month, category and district, and those counts are committed in
-`data/snapshots/2026-11-15.csv.gz`. Without the raw file, the pipeline rebuilds the data from
-that snapshot, so a fresh clone reproduces the committed results with the package versions in
-`requirements.txt`. On a machine like the one in `results/environment.txt`, every output
-matches byte for byte:
+`run_all.py` fixes OpenBLAS to its AVX2 kernels. Left to choose by CPU, an AMD machine and an
+Intel machine selected a different ARIMA order for one series, which moved citywide ARIMA
+results by up to 0.002 MASE.
 
-```bash
-python src/run_all.py --skip-download   # about 22 minutes on 4 cores
-python src/verify_outputs.py            # checks every committed output against recorded hashes
-```
-
-Rerunning without `--skip-download` downloads the current file, so recent numbers may differ
-slightly from the committed results.
-
-The `reproduce` workflow (Actions tab, "Run workflow") does this on a clean GitHub machine: it
-deletes every committed output, reruns the study from the snapshot, and checks that each
-table matches the committed one within numerical tolerance. Byte-for-byte identity is
-reported as well; it is not required, because floating-point results can vary slightly
-between machines. The figures use the Inter font bundled in `fonts/` (SIL Open Font
-License), so they do not depend on the fonts installed on the machine. Figures are decoded
-and compared pixel by pixel: one with up to 5% of pixels changed passes but is listed for
-review by eye, and one with more changes or another size fails. Numbers in the summary page
-are compared within the same tolerance as the tables. The log, the comparison report, the machine
-details and the regenerated figures, next to the committed ones, are saved with each run.
-
-On a [clean GitHub machine](https://github.com/Doraaadorable/montreal-crime-forecast/actions/runs/45144160590)
-(23 November 2026, a different CPU from the one in `results/environment.txt`), all 39
-outputs were regenerated and 37 matched byte for byte: all 30 result tables, the five
-figures, the summary page and one of the three forecast files. The other two forecast files
-had a largest absolute difference of about 0.00021. An earlier run had shown that the figures depended on a font
-setting outside the repository; the font is now bundled.
+The `reproduce` workflow reruns the study on a clean GitHub machine and compares each output
+with the committed one: tables and summary-page numbers within numerical tolerance, figures
+pixel by pixel. Figures use the bundled Inter font (`fonts/`, SIL Open Font License).
 
 ## Data and license
 

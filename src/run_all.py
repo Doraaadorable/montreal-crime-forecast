@@ -8,12 +8,17 @@ Usage:
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
+# OpenBLAS picks its kernels by CPU. AVX-512 and AVX2 kernels round differently, which was
+# enough to change one ARIMA order between an Intel and an AMD machine. Fixing the kernel
+# makes the results the same on any x86-64 CPU with AVX2.
+ENV = {**os.environ, "OPENBLAS_CORETYPE": "Haswell"}
 STEPS = [
     "download_data.py",   # incident records from the open data API
     "download_toronto.py",  # Toronto auto theft counts, for toronto_signal.py
@@ -42,5 +47,5 @@ if __name__ == "__main__":
     for step in steps:
         start = time.time()
         print(f"== {step}", flush=True)
-        subprocess.run([sys.executable, str(SRC / step)], check=True)
+        subprocess.run([sys.executable, str(SRC / step)], check=True, env=ENV)
         print(f"   done in {time.time() - start:.0f}s", flush=True)
