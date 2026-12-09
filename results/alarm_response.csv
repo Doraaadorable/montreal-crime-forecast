@@ -1,0 +1,31 @@
+horizons,period,rule,shortfall_rate,spare_capacity_pct,cost
+One month ahead,Development,No response,0.216,15.0609,0.228
+One month ahead,Development,Always raise,0.104,21.6201,0.1955
+One month ahead,Development,Wider after upward,0.2,15.7235,0.2134
+One month ahead,Development,Shift after upward,0.192,17.1281,0.2245
+One month ahead,Development,Shift both ways,0.224,15.5945,0.2743
+One month ahead,Evaluation,No response,0.1115,15.2632,0.1581
+One month ahead,Evaluation,Always raise,0.0462,22.7341,0.1794
+One month ahead,Evaluation,Wider after upward,0.1038,15.628,0.1603
+One month ahead,Evaluation,Shift after upward,0.1038,15.993,0.1636
+One month ahead,Evaluation,Shift both ways,0.1038,15.993,0.1636
+One month ahead,All origins,No response,0.1455,15.2065,0.1808
+One month ahead,All origins,Always raise,0.0649,22.4217,0.1846
+One month ahead,All origins,Wider after upward,0.1351,15.6548,0.1775
+One month ahead,All origins,Shift after upward,0.1325,16.3113,0.1834
+One month ahead,All origins,Shift both ways,0.1429,15.8813,0.1995
+All horizons,Development,No response,0.2427,17.4574,0.3398
+All horizons,Development,Always raise,0.1147,25.1935,0.2875
+All horizons,Development,Wider after upward,0.2307,18.2884,0.3231
+All horizons,Development,Shift after upward,0.2253,19.407,0.3338
+All horizons,Development,Shift both ways,0.2587,18.4051,0.4141
+All horizons,Evaluation,No response,0.1423,20.0132,0.2242
+All horizons,Evaluation,Always raise,0.0622,29.3731,0.2333
+All horizons,Evaluation,Wider after upward,0.1404,20.544,0.2278
+All horizons,Evaluation,Shift after upward,0.1397,20.7402,0.2298
+All horizons,Evaluation,Shift both ways,0.1397,20.7402,0.2298
+All horizons,All origins,No response,0.1749,19.2899,0.2617
+All horizons,All origins,Always raise,0.0792,28.1902,0.2509
+All horizons,All origins,Wider after upward,0.1697,19.9057,0.2587
+All horizons,All origins,Shift after upward,0.1675,20.3629,0.2636
+All horizons,All origins,Shift both ways,0.1784,20.0793,0.2896

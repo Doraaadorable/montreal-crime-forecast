@@ -234,6 +234,26 @@ plan built on the forecast costs half as much as one built on last year's count.
 margin on the forecast does about as well as the model's own interval, so the value is in the
 point forecast.
 
+**12. Changing the plan after an alarm did not help when tested on later alarms.**
+After each CUSUM alarm (finding 4), the plans made in the next three months could respond.
+Three responses were fixed in advance, along with the rule for choosing one: pick the best
+on forecast origins up to 2021 (9 alarms), then test it on origins from 2022 (4 alarms).
+
+| Cost, one month ahead | 2020-2021 (choose) | 2022-2026 (test) |
+|---|---|---|
+| No response: 90th percentile | 0.228 | **0.158** |
+| After an upward alarm, plan to the 97.5th percentile (chosen) | 0.213 | 0.160 |
+| After an upward alarm, add the recent mean error | 0.225 | 0.164 |
+| After any alarm, add the recent mean error | 0.274 | 0.164 |
+| Always plan to the 97.5th percentile | **0.196** | 0.179 |
+
+The chosen response raised cost in all four test alarms. By the time an alarm fired, the
+forecast had mostly caught up: in the three months after the test alarms, the usual plan was
+short in 2 of 12 months. Planning higher every month was best in the 2020-2021 shocks and
+worst afterwards. Four alarms cannot settle the question, but nothing here supports a
+mechanical response. An alarm is a reason to look at the series, not to change the plan
+automatically.
+
 ## Which differences are real
 
 Error ratios with 95% intervals from a moving-block bootstrap over the 77 origins, in blocks of
@@ -308,6 +328,7 @@ and without scoring the newest three months
 ## Next steps
 
 - External signals for vehicle theft, since the series' own past gave no warning.
+- Re-test responses to alarms as new ones occur; four test alarms are too few to decide.
 - Prediction intervals that add up across the district hierarchy.
 - Revision analysis once several monthly snapshots exist.
 

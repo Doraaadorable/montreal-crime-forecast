@@ -1,0 +1,4 @@
+,episodes_helped,episodes_hurt,episodes_helped_evaluation,episodes_evaluation,chosen_in_development
+Wider after upward,3,5,0,4,True
+Shift after upward,2,6,0,4,False
+Shift both ways,3,10,0,4,False

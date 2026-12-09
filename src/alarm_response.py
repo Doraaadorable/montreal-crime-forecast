@@ -102,12 +102,14 @@ def main() -> None:
             for rule in RULES:
                 rows.append({"horizons": horizons, "period": period, "rule": rule,
                              **score(ets[mask], candidate[rule][mask])})
-    table = pd.DataFrame(rows).set_index(["horizons", "period", "rule"]).round(4)
+    flat = pd.DataFrame(rows)
+    table = flat.set_index(["horizons", "period", "rule"]).round(4)
     table.to_csv(RESULTS / "alarm_response.csv")
     pd.set_option("display.width", 200)
     print(table.to_string())
 
-    dev = table.loc[("One month ahead", "Development")]
+    dev = flat[(flat["horizons"] == "One month ahead")
+               & (flat["period"] == "Development")].set_index("rule")
     alarm_rules = ["Wider after upward", "Shift after upward", "Shift both ways"]
     chosen = dev.loc[alarm_rules, "cost"].idxmin()
     print(f"\nChosen in development: {chosen}")
@@ -118,7 +120,7 @@ def main() -> None:
     for (cat, alarm), g in inside.groupby(["unique_id", "alarm"]):
         row = {"category": cat, "alarm": alarm, "direction": g["direction"].iloc[0],
                "period": g["period"].iloc[0], "months": len(g),
-               "shift": round(g["shift"].iloc[0], 1)}
+               "shift": round(float(g["shift"].iloc[0]), 1)}
         base = score(g, candidate["No response"][g.index])["cost"] * len(g)
         for rule in RULES[1:]:
             row[rule] = round(score(g, candidate[rule][g.index])["cost"] * len(g) - base, 3)
